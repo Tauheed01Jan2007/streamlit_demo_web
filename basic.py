@@ -10,12 +10,14 @@ import streamlit as st
 #         """)
 name = st.text_input("Enter Your Name: ")
 fname = st.text_input("Enter Your Father Name: ")
-message = st.text_area("Enter Your Message: ")
+adr = st.text_area("Enter Your Address: ")
+classdata = st.selectbox("Enter Your Class: ", (6, 7, 8, 9, 10, 11, 12))
 button = st.button("Done")
 
 if button:
     st.markdown(f"""
         Name: {name}\n
         Father name: {fname}\n
-        Message: {message}
+        Address: {adr}\n
+        Class: {classdata}
     """)
