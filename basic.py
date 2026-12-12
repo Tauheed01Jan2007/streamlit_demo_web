@@ -11,7 +11,7 @@ import streamlit as st
 name = st.text_input("Enter Your Name: ")
 fname = st.text_input("Enter Your Father Name: ")
 adr = st.text_area("Enter Your Address: ")
-coure = st.selectbox("Enter Coures: ", ("Diploma", "D-Pharma", "B.Tech", "B-Pharma", "B.Sc Nursing"))
+course = st.selectbox("Enter Coures: ", ("Diploma", "D-Pharma", "B.Tech", "B-Pharma", "B.Sc Nursing"))
 year = st.selectbox("Select Year: ", ("1st", "2nd", "3rd", "4th"))
 button = st.button("Done")
 
@@ -20,5 +20,5 @@ if button:
         Name: {name}\n
         Father name: {fname}\n
         Address: {adr}\n
-        Course & year: {coure} & {year} year
+        Course & year: {course} & {year} year
     """)
