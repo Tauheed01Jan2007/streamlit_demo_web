@@ -21,6 +21,6 @@ if button:
         Name: {name}\n
         Father name: {fname}\n
         Address: {adr}\n
-        Course & year: {course} & {year} year\n
-        Branch: {branch}
+        Course & year: {course}\n
+        Branch: {branch} & {year} year
     """)
