@@ -82,7 +82,7 @@ st.sidebar.header("Admin Panel")
 admin_pass = st.sidebar.text_input("Enter Admin Password", type="password")
 
 # पासवर्ड यहाँ बदल सकते हैं (अभी 'admin123' सेट है)
-if admin_pass == "admin123":
+if admin_pass == st.secrets["ADMIN_PASSWORD"]:
     st.sidebar.success("Admin Logged In")
     if st.sidebar.checkbox("Show Saved Records"):
         st.subheader("Saved Student Records")
