@@ -18,7 +18,7 @@ c = conn.cursor()
 # 2. Create the table if it doesn't already exist
 c.execute("""
     CREATE TABLE IF NOT EXISTS students (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        Eid INTEGER PRIMARY KEY AUTOINCREMENT,
         name TEXT,
         father_name TEXT,
         address TEXT,
@@ -32,6 +32,7 @@ conn.commit()
 # --- Your Streamlit UI ---
 st.title("Student Registration Form")
 
+Eid = st.text_input("Enter Enrollment No:")
 name = st.text_input("Enter Your Name:")
 fname = st.text_input("Enter Your Father Name:")
 adr = st.text_area("Enter Your Address:")
@@ -71,6 +72,7 @@ if button:
 
         st.success("Data saved to database successfully!")
         st.markdown(f"""
+        **Enrollment No:**{Eid}
         **Name:** {name}  
         **Father name:** {fname}  
         **Address:** {adr}  
