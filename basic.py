@@ -32,7 +32,7 @@ conn.commit()
 # --- Your Streamlit UI ---
 st.title("Student Registration Form")
 
-Eid = st.text_input("Enter Enrollment No:")
+
 name = st.text_input("Enter Your Name:")
 fname = st.text_input("Enter Your Father Name:")
 adr = st.text_area("Enter Your Address:")
@@ -72,7 +72,6 @@ if button:
 
         st.success("Data saved to database successfully!")
         st.markdown(f"""
-        **Enrollment No:**{Eid}
         **Name:** {name}  
         **Father name:** {fname}  
         **Address:** {adr}  
