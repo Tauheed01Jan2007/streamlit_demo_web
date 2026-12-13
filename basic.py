@@ -48,6 +48,8 @@ branch = st.selectbox(
         "CSE-Robotics",
         "CSE-DS&ML",
         "CS",
+        "CSE-Drone Technology",
+        "CSE-Cyber Security",
     ),
 )
 
@@ -76,10 +78,18 @@ if button:
         **Branch:** {branch}
         """)
 
-# 4. Optional: View saved records from the database
-if st.checkbox("Show Saved Records"):
-    df = pd.read_sql_query("SELECT * FROM students", conn)
-    st.dataframe(df)
+st.sidebar.header("Admin Panel")
+admin_pass = st.sidebar.text_input("Enter Admin Password", type="password")
+
+# पासवर्ड यहाँ बदल सकते हैं (अभी 'admin123' सेट है)
+if admin_pass == "admin123":
+    st.sidebar.success("Admin Logged In")
+    if st.sidebar.checkbox("Show Saved Records"):
+        st.subheader("Saved Student Records")
+        df = pd.read_sql_query("SELECT * FROM students", conn)
+        st.dataframe(df)
+elif admin_pass != "":
+    st.sidebar.error("Wrong Password!")
 
 conn.close()
 
