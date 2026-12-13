@@ -1,4 +1,6 @@
-import streamlit as st              
+import sqlite3
+import pandas as pd
+import streamlit as st             
 
 # st.title("Welcome to Tauheed Khan")
 # st.header("Python")
@@ -8,19 +10,76 @@ import streamlit as st
 #         for i in range(1, 5, 1):
 #             print("Hello")
 #         """)
-name = st.text_input("Enter Your Name: ")
-fname = st.text_input("Enter Your Father Name: ")
-adr = st.text_area("Enter Your Address: ")
-course = st.selectbox("Enter Coures: ", ("Diploma", "B.Tech", "M.Tech"))
-year = st.selectbox("Select Year: ", ("1st", "2nd", "3rd", "4th"))
-branch = st.selectbox("Select Branch: ", ("CSE", "CSE(AI&ML)", "CSE Data Science", "IT", "ECE", "CSE-Robotics", "CSE-DS&ML", "CS"))
+
+# 1. Connect to SQLite database (creates 'students.db' automatically)
+conn = sqlite3.connect("students.db")
+c = conn.cursor()
+
+# 2. Create the table if it doesn't already exist
+c.execute("""
+    CREATE TABLE IF NOT EXISTS students (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT,
+        father_name TEXT,
+        address TEXT,
+        course TEXT,
+        year TEXT,
+        branch TEXT
+    )
+""")
+conn.commit()
+
+# --- Your Streamlit UI ---
+st.title("Student Registration Form")
+
+name = st.text_input("Enter Your Name:")
+fname = st.text_input("Enter Your Father Name:")
+adr = st.text_area("Enter Your Address:")
+course = st.selectbox("Select Course:", ("Diploma", "B.Tech", "M.Tech"))
+year = st.selectbox("Select Year:", ("1st", "2nd", "3rd", "4th"))
+branch = st.selectbox(
+    "Select Branch:",
+    (
+        "CSE",
+        "CSE(AI&ML)",
+        "CSE Data Science",
+        "IT",
+        "ECE",
+        "CSE-Robotics",
+        "CSE-DS&ML",
+        "CS",
+    ),
+)
+
 button = st.button("Done")
 
 if button:
-    st.markdown(f"""
-        Name: {name}\n
-        Father name: {fname}\n
-        Address: {adr}\n
-        Course & year: {course}\n
-        Branch: {branch} & {year} year
-    """)
+    if name.strip() == "" or fname.strip() == "":
+        st.warning("Please enter both your Name and Father's Name.")
+    else:
+        # 3. Insert the form data into the database
+        c.execute(
+            """
+            INSERT INTO students (name, father_name, address, course, year, branch)
+            VALUES (?, ?, ?, ?, ?, ?)
+        """,
+            (name, fname, adr, course, year, branch),
+        )
+        conn.commit()
+
+        st.success("Data saved to database successfully!")
+        st.markdown(f"""
+        **Name:** {name}  
+        **Father name:** {fname}  
+        **Address:** {adr}  
+        **Course & year:** {course} & {year} year  
+        **Branch:** {branch}
+        """)
+
+# 4. Optional: View saved records from the database
+if st.checkbox("Show Saved Records"):
+    df = pd.read_sql_query("SELECT * FROM students", conn)
+    st.dataframe(df)
+
+conn.close()
+
