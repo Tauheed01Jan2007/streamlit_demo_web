@@ -36,7 +36,6 @@ st.title("Student Registration Form")
 name = st.text_input("Enter Your Name:")
 fname = st.text_input("Enter Your Father Name:")
 adr = st.text_area("Enter Your Address:")
-st.camera_input("Take a photo")
 course = st.selectbox("Select Course:", ("Diploma", "B.Tech", "M.Tech"))
 year = st.selectbox("Select Year:", ("1st", "2nd", "3rd", "4th"))
 branch = st.selectbox(
