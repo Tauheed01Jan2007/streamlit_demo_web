@@ -3,6 +3,7 @@ import io
 import streamlit as st
 import datetime
 
+st.header("PixoraPDF")
 file_uploaded= st.file_uploader(":green[**Any type photo convert pdf**]", type=["png", "jpg", "jpeg", "webp", "csv"], max_upload_size=100,accept_multiple_files=True)
 
 if file_uploaded:
