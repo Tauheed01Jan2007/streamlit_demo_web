@@ -34,7 +34,7 @@ button = st.button("Calculate Now")
 if button:
     with st.spinner("Calculating..."):
         time.sleep(2)
-        if not (a and b):
+        if not (a or b):
             st.warning("Please fill the input box..", width= 500)
         elif not oper:
             st.error("Operator is Empty", width= 500)
