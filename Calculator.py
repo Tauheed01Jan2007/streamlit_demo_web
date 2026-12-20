@@ -34,13 +34,14 @@ button = st.button("Calculate Now")
 if button:
     with st.spinner("Calculating..."):
         time.sleep(2)
-        if not oper:
+        if not (a and b):
+            st.warning("Please fill the input box..", width= 500)
+        elif not oper:
             st.error("Operator is Empty", width= 500)
         elif oper=="]" or oper=="[" or oper=="?" or oper==">" or oper=="<" or oper=="&"or oper=="^" or oper=="%" or oper=="$" or oper=="#" or oper=="@" or oper=="!" or oper=="~" or oper==")" or oper=="(" or oper=="_" or oper=="=" or oper=="." or oper=="," or oper=="{" or oper=="}" or oper=="|" or oper=="\\" or oper=="`":
             st.error("Invalid operator please select operator (+, -, *, /, **, //)...", width= 500)
         else:
             st.write("Result: ",result)
-                
-elif a !=0 and b!=0:
-    st.warning("Please fill the input box..", width= 500)
+            
+    
         
