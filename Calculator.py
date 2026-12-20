@@ -17,10 +17,14 @@ elif oper == "-":
 elif oper == "*":
     result = a * b
 elif oper == "/":
-    if a==0 or b==0:
+    #if a==0 or b==0:
+    #   st.error("Can not divide by zero", width=500)
+    #else:
+    #    result = a / b
+    try:
+        result = a/b
+    except ZeroDivisionError:
         st.error("Can not divide by zero", width=500)
-    else:
-        result = a / b
 elif oper == "**":
     result = a ** b
 elif oper == "//":
