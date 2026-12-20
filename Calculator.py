@@ -17,10 +17,6 @@ elif oper == "-":
 elif oper == "*":
     result = a * b
 elif oper == "/":
-    #if a==0 or b==0:
-    #   st.error("Can not divide by zero", width=500)
-    #else:
-    #    result = a / b
     try:
         result = a/b
     except ZeroDivisionError:
@@ -28,10 +24,10 @@ elif oper == "/":
 elif oper == "**":
     result = a ** b
 elif oper == "//":
-    if a==0 or b==0:
+    try:
+        result = a//b
+    except ZeroDivisionError:
         st.error("Can not divide by zero", width=500)
-    else:
-        result = a // b
   
 button = st.button("Calculate Now")
 
