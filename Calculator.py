@@ -1,5 +1,8 @@
 import streamlit as st  
-import time              
+import time         
+
+st.title("Sample Calculator")
+st.header("This is a simple calculator built with Streamlit.")
 
 a = st.number_input("Enter First No.:", value=None, width= 500)
 b = st.number_input("Enter Second No.:", value=None, width= 500)
